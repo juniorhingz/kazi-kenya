@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kazi Kenya | Find Jobs & Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f3f2ef; color: #191919; }
+        :root {
+            --primary: #0a66c2;
+            --primary-dark: #004182;
+            --green-kenya: #2c7a2e;
+            --card-white: #ffffff;
+            --border-gray: #e0e0e0;
+            --text-gray: #666666;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .navbar { background: var(--card-white); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-gray); }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.6rem; font-weight: 800; cursor: pointer; }
+        .logo-icon { background: var(--primary); color: white; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .logo-text span:first-child { color: var(--primary); }
+        .logo-text span:last-child { color: var(--green-kenya); }
+        .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+        .nav-btn { background: none; border: none; padding: 0.6rem 1rem; font-size: 0.9rem; font-weight: 500; border-radius: 24px; cursor: pointer; color: var(--text-gray); display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s; }
+        .nav-btn:hover { background: #e9e9e9; }
+        .nav-btn.active { background: #e8f0fe; color: var(--primary); font-weight: 600; }
+        .user-menu { display: flex; align-items: center; gap: 0.8rem; background: #f3f2ef; padding: 0.3rem 0.8rem 0.3rem 0.5rem; border-radius: 40px; }
+        .user-avatar { width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 24px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 0.5rem 1.2rem; border-radius: 24px; font-weight: 600; cursor: pointer; }
+        .container { max-width: 1280px; margin: 1.5rem auto; padding: 0 1.2rem; }
+        .page { display: none; animation: fadeIn 0.25s ease; }
+        .page.active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+        .hero { background: linear-gradient(135deg, #0a66c2 0%, #0a5ba8 100%); border-radius: 1.5rem; padding: 2rem; color: white; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.2rem; border-radius: 1rem; text-align: center; box-shadow: var(--shadow-sm); }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        
+        /* Tweet Feed */
+        .tweet-feed { max-width: 650px; margin: 0 auto; }
+        .tweet-input { background: white; border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+        .tweet-textarea { width: 100%; border: 1px solid var(--border-gray); border-radius: 1rem; padding: 0.8rem; font-family: inherit; resize: vertical; margin-bottom: 0.8rem; font-size: 0.9rem; }
+        .tweet-textarea:focus { outline: none; border-color: var(--primary); }
+        .tweet-actions { display: flex; justify-content: space-between; align-items: center; }
+        .char-count { font-size: 0.7rem; color: var(--text-gray); }
+        .tweet-card { background: white; border-radius: 1rem; padding: 1rem; margin-bottom: 1rem; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+        .tweet-card:hover { box-shadow: var(--shadow-md); }
+        .tweet-header { display: flex; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .tweet-avatar { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .tweet-name { font-weight: 700; }
+        .tweet-email { font-size: 0.7rem; color: var(--text-gray); }
+        .tweet-time { font-size: 0.7rem; color: var(--text-gray); margin-left: 0.5rem; }
+        .tweet-content { margin-bottom: 0.8rem; line-height: 1.5; word-break: break-word; }
+        .tweet-stats { display: flex; gap: 1.5rem; color: var(--text-gray); font-size: 0.75rem; }
+        .tweet-stats span { cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
+        .tweet-stats span:hover { color: var(--primary); }
+        .tweet-stats .liked { color: #dc2626; }
+        
+        /* Jobs */
+        .filters-bar { background: white; padding: 1rem; border-radius: 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+        .filter-group { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        select, input { padding: 0.6rem 1rem; border-radius: 40px; border: 1px solid var(--border-gray); background: white; font-size: 0.85rem; }
+        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.2rem; }
+        .job-card { background: white; border-radius: 1rem; padding: 1.2rem; box-shadow: var(--shadow-sm); cursor: pointer; border: 1px solid var(--border-gray); transition: all 0.2s; }
+        .job-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .job-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+        .approved-badge { background: #e8f5e9; color: var(--green-kenya); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; }
+        .job-meta { display: flex; gap: 1rem; margin: 0.6rem 0; font-size: 0.8rem; color: var(--text-gray); }
+        .job-meta i { width: 18px; }
+        .job-desc { font-size: 0.85rem; color: #4a4a4a; margin: 0.6rem 0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-actions { display: flex; justify-content: space-between; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--border-gray); }
+        .save-btn, .report-btn { background: none; border: none; padding: 0.3rem 0.8rem; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; transition: all 0.2s; }
+        .save-btn:hover { background: #e8f0fe; color: var(--primary); }
+        .report-btn:hover { background: #fee2e2; color: #dc2626; }
+        .form-card { background: white; border-radius: 1.2rem; padding: 2rem; max-width: 700px; margin: 0 auto; box-shadow: var(--shadow-md); }
+        .form-group { margin-bottom: 1rem; }
+        input, textarea, select { width: 100%; padding: 0.75rem; border-radius: 0.8rem; border: 1px solid var(--border-gray); font-family: inherit; }
+        .warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 0.8rem; margin: 1rem 0; font-size: 0.8rem; }
+        .info-box { background: #e0f2fe; border-left: 4px solid #0ea5e9; padding: 0.8rem; border-radius: 0.8rem; margin: 1rem 0; font-size: 0.8rem; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: white; max-width: 500px; width: 90%; border-radius: 1.2rem; padding: 1.5rem; max-height: 85vh; overflow-y: auto; }
+        .whatsapp-link { background: #25D366; color: white; padding: 0.6rem 1rem; border-radius: 40px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #1f2937; color: white; padding: 0.8rem 1.2rem; border-radius: 40px; z-index: 1100; font-size: 0.85rem; animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .admin-badge { background: #f59e0b; color: white; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 12px; margin-left: 0.5rem; }
+        .pending-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-gray); flex-wrap: wrap; gap: 0.5rem; background: #fef9e6; border-radius: 0.5rem; margin-bottom: 0.5rem; }
+        .pending-info { flex: 1; }
+        .pending-title { font-weight: 700; }
+        .pending-meta { font-size: 0.75rem; color: var(--text-gray); margin-top: 0.2rem; }
+        .pending-actions { display: flex; gap: 0.5rem; }
+        .btn-success { background: #10b981; color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.75rem; }
+        .btn-danger { background: #dc2626; color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.75rem; }
+        @media (max-width: 768px) { .hero h1 { font-size: 1.5rem; } .nav-container { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-container">
+        <div class="logo" id="logoHome">
+            <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="logo-text"><span>Kazi</span><span>Kenya</span></div>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <button class="nav-btn" data-page="home"><i class="fas fa-home"></i> Home</button>
+            <button class="nav-btn" data-page="findJobs"><i class="fas fa-search"></i> Jobs</button>
+            <button class="nav-btn" data-page="community"><i class="fas fa-comments"></i> Community</button>
+            <button class="nav-btn" data-page="postJob"><i class="fas fa-plus-circle"></i> Post Job</button>
+            <button class="nav-btn" data-page="about"><i class="fas fa-info-circle"></i> About</button>
+            <button class="nav-btn" id="adminNavBtn" style="display: none;" data-page="admin"><i class="fas fa-shield-alt"></i> Admin</button>
+        </div>
+        <div id="authSection"></div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <div class="hero">
+            <h1><i class="fas fa-map-marker-alt"></i> Find Jobs & Connect with Community</h1>
+            <p>Jobs in Nairobi, Mombasa, Kisumu & nationwide | Share tips, ask questions, connect</p>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn-primary" id="heroFindBtn" style="background: white; color: var(--primary);"><i class="fas fa-search"></i> Browse Jobs</button>
+                <button class="btn-outline" id="heroCommunityBtn" style="background: rgba(255,255,255,0.2); border-color: white; color: white;"><i class="fas fa-comments"></i> Join Discussion</button>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="jobCount">0</div><div class="stat-label">Active Jobs</div></div>
+            <div class="stat-card"><div class="stat-number">50+</div><div class="stat-label">Cities Covered</div></div>
+            <div class="stat-card"><div class="stat-number" id="tweetCount">0</div><div class="stat-label">Community Posts</div></div>
+        </div>
+        <div class="warning-box"><i class="fas fa-shield-alt"></i> Safety First: Never pay for a job application. Report suspicious posts immediately.</div>
+    </div>
+
+    <!-- Jobs Page -->
+    <div id="findJobsPage" class="page">
+        <div class="filters-bar">
+            <div class="filter-group">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="casual">Casual Jobs</option>
+                    <option value="online">Online Jobs</option>
+                    <option value="skilled">Skilled Work</option>
+                    <option value="internship">Internships</option>
+                </select>
+                <select id="locationFilter">
+                    <option value="all">All Kenya</option>
+                    <option value="Nairobi">Nairobi</option>
+                    <option value="Mombasa">Mombasa</option>
+                    <option value="Kisumu">Kisumu</option>
+                    <option value="Nakuru">Nakuru</option>
+                    <option value="Eldoret">Eldoret</option>
+                    <option value="Kiambu">Kiambu</option>
+                    <option value="Thika">Thika</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="🔍 Search jobs...">
+            </div>
+            <button id="savedFilterBtn" class="save-btn" style="background: #f0f0f0;"><i class="far fa-bookmark"></i> Saved Jobs</button>
+        </div>
+        <div id="jobsListContainer" class="jobs-grid"></div>
+    </div>
+
+    <!-- Community / Tweet Page -->
+    <div id="communityPage" class="page">
+        <div class="tweet-feed">
+            <div class="tweet-input">
+                <textarea id="tweetText" class="tweet-textarea" rows="3" placeholder="Share something with the community... Ask about jobs, share tips, success stories, or connect with others!"></textarea>
+                <div class="tweet-actions">
+                    <span class="char-count" id="charCount">0/280</span>
+                    <button id="postTweetBtn" class="btn-primary" style="padding: 0.4rem 1.2rem;"><i class="fas fa-feather-alt"></i> Post</button>
+                </div>
+            </div>
+            <div id="tweetsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Post Job Page -->
+    <div id="postJobPage" class="page">
+        <div class="form-card">
+            <h2><i class="fas fa-upload"></i> Post a Job Opportunity</h2>
+            <div class="info-box"><i class="fas fa-clock"></i> Your job will be reviewed by admin before going live to ensure quality.</div>
+            <form id="postJobForm">
+                <div class="form-group"><input type="text" id="jobTitle" placeholder="Job Title *" required></div>
+                <div class="form-group"><textarea id="jobDesc" placeholder="Job Description (requirements, duties...) *" rows="4" required></textarea></div>
+                <div class="form-group"><input type="text" id="jobLocation" placeholder="City (Nairobi, Mombasa, Kisumu...) *" required></div>
+                <div class="form-group"><input type="text" id="jobPay" placeholder="Salary / Payment (e.g., 800 KES/day)"></div>
+                <div class="form-group"><select id="jobCategory">
+                    <option value="casual">Casual Jobs</option>
+                    <option value="online">Online Jobs</option>
+                    <option value="skilled">Skilled Work</option>
+                    <option value="internship">Internships</option>
+                </select></div>
+                <div class="form-group"><input type="text" id="jobContact" placeholder="WhatsApp / Phone Number *" required></div>
+                <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> Submit for Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page">
+        <div class="form-card" style="text-align:center;">
+            <h2><i class="fas fa-heart" style="color: var(--green-kenya);"></i> About Kazi Kenya</h2>
+            <p>Kazi Kenya connects Kenyan job seekers with local employers. Share tips and connect in our community.</p>
+            <p>📍 <strong>Supported Cities:</strong> Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Kiambu, Thika</p>
+            <p><strong>Admin Login:</strong> admin@kazikenya.com / admin123</p>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="adminPage" class="page">
+        <div class="form-card">
+            <h2><i class="fas fa-crown"></i> Admin Dashboard <span class="admin-badge">Restricted</span></h2>
+            <div class="info-box"><i class="fas fa-info-circle"></i> Review and approve pending jobs below.</div>
+            <h3 style="margin-top: 1.5rem;">⏳ Pending Jobs (Waiting for your approval)</h3>
+            <div id="adminPendingList" style="margin-top: 1rem;"></div>
+            <h3 style="margin-top: 2rem;">✅ Approved Jobs (Live on site)</h3>
+            <div id="adminApprovedList" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div id="authModalContent"></div>
+    </div>
+</div>
+
+<script>
+    // ========== DATA ==========
+    let jobs = [];
+    let currentUser = null;
+    let savedJobs = new Set();
+    let showSavedOnly = false;
+    let users = [];
+    let tweets = [];
+
+    const ADMIN_EMAILS = ['admin@kazikenya.com'];
+
+    function loadData() {
+        // Load users
+        const storedUsers = localStorage.getItem('kazi_users');
+        if(storedUsers) {
+            users = JSON.parse(storedUsers);
+        } else {
+            users = [{ id: Date.now(), email: 'admin@kazikenya.com', password: 'admin123', name: 'Administrator', role: 'admin' }];
+            saveUsers();
+        }
+
+        // Load jobs
+        const storedJobs = localStorage.getItem('kazi_jobs');
+        if(storedJobs) {
+            jobs = JSON.parse(storedJobs);
+        } else {
+            jobs = [
+                { id: 1001, title: "Shop Assistant - CBD", desc: "Help in retail store, customer service, stock management.", location: "Nairobi", pay: "500 KES/day", category: "casual", contact: "0743123456", approved: true },
+                { id: 1002, title: "Remote Data Entry", desc: "Work from home, flexible hours, typing skills required.", location: "Remote", pay: "250 KES/hour", category: "online", contact: "0788991122", approved: true },
+                { id: 1003, title: "Electrician", desc: "Skilled electrician for residential projects.", location: "Mombasa", pay: "1200 KES/day", category: "skilled", contact: "0712345678", approved: true },
+                { id: 1004, title: "Software Development Intern", desc: "3 months paid internship at tech startup.", location: "Kisumu", pay: "Stipend 15k", category: "internship", contact: "careers@tech.co.ke", approved: true }
+            ];
+        }
+        saveJobs();
+
+        // Load tweets
+        const storedTweets = localStorage.getItem('kazi_tweets');
+        if(storedTweets) {
+            tweets = JSON.parse(storedTweets);
+        } else {
+            tweets = [
+                { id: 1, userId: 1, userName: "Administrator", userEmail: "admin@kazikenya.com", content: "Welcome to Kazi Kenya community! Share your job search journey here. Ask questions, get advice, and connect with others! 🇰🇪", likes: 5, timestamp: new Date().toISOString() },
+                { id: 2, userId: 1, userName: "Administrator", userEmail: "admin@kazikenya.com", content: "Tip: Always verify employers before sharing personal information. Never pay for a job application. Stay safe! 🛡️", likes: 3, timestamp: new Date().toISOString() }
+            ];
+        }
+        saveTweets();
+    }
+
+    function saveUsers() { localStorage.setItem('kazi_users', JSON.stringify(users)); }
+    function saveJobs() { localStorage.setItem('kazi_jobs', JSON.stringify(jobs)); updateStats(); }
+    function saveTweets() { localStorage.setItem('kazi_tweets', JSON.stringify(tweets)); updateTweetCount(); }
+    
+    function updateStats() { 
+        const activeCount = jobs.filter(j => j.approved === true).length;
+        const jobCountEl = document.getElementById('jobCount');
+        if(jobCountEl) jobCountEl.innerText = activeCount;
+    }
+    
+    function updateTweetCount() { 
+        const tweetCountEl = document.getElementById('tweetCount');
+        if(tweetCountEl) tweetCountEl.innerText = tweets.length;
+    }
+
+    function loadSavedFromStorage() { 
+        if(currentUser) { 
+            const saved = localStorage.getItem(`saved_${currentUser.id}`); 
+            savedJobs = new Set(saved ? JSON.parse(saved) : []); 
+        } else { 
+            savedJobs.clear(); 
+        }
+    }
+    
+    function persistSaved() { 
+        if(currentUser) { 
+            localStorage.setItem(`saved_${currentUser.id}`, JSON.stringify(Array.from(savedJobs))); 
+        } 
+    }
+
+    function escapeHtml(str) { 
+        if(!str) return ''; 
+        return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); 
+    }
+    
+    function toast(msg) { 
+        const d = document.createElement('div'); 
+        d.className = 'toast'; 
+        d.innerHTML = msg; 
+        document.body.appendChild(d); 
+        setTimeout(() => d.remove(), 3000); 
+    }
+
+    function isAdmin() { 
+        return currentUser && ADMIN_EMAILS.includes(currentUser.email); 
+    }
+
+    function updateAdminNavVisibility() {
+        const adminBtn = document.getElementById('adminNavBtn');
+        if(adminBtn) {
+            if(isAdmin()) {
+                adminBtn.style.display = 'flex';
+            } else {
+                adminBtn.style.display = 'none';
+                const activePage = document.querySelector('.page.active-page');
+                if(activePage && activePage.id === 'adminPage') {
+                    navigateTo('home');
+                }
+            }
+        }
+    }
+
+    // ========== AUTHENTICATION ==========
+    function renderAuthSection() {
+        const section = document.getElementById('authSection');
+        if(!section) return;
+        
+        if(currentUser) {
+            const adminBadge = isAdmin() ? '<span class="admin-badge">Admin</span>' : '';
+            section.innerHTML = `
+                <div class="user-menu">
+                    <div class="user-avatar">${(currentUser.name?.[0] || currentUser.email[0]).toUpperCase()}</div>
+                    <span>${currentUser.name || currentUser.email.split('@')[0]}${adminBadge}</span>
+                    <button id="logoutBtn" class="save-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            `;
+            document.getElementById('logoutBtn')?.addEventListener('click', logout);
+        } else {
+            section.innerHTML = `<button id="showAuthBtn" class="btn-primary"><i class="fas fa-user-plus"></i> Sign Up / Sign In</button>`;
+            document.getElementById('showAuthBtn')?.addEventListener('click', () => showAuthModal('login'));
+        }
+        updateAdminNavVisibility();
+    }
+
+    function showAuthModal(mode = 'login') {
+        const modal = document.getElementById('authModal');
+        const content = document.getElementById('authModalContent');
+        
+        function renderForm() {
+            if(mode === 'login') {
+                content.innerHTML = `
+                    <h2 style="margin-bottom: 1rem;">Welcome Back</h2>
+                    <div class="form-group"><input type="email" id="loginEmail" placeholder="Email address" required></div>
+                    <div class="form-group"><input type="password" id="loginPassword" placeholder="Password" required></div>
+                    <button id="doLoginBtn" class="btn-primary" style="width:100%;">Sign In</button>
+                    <div class="info-box" style="margin-top: 0.5rem; text-align:center;">
+                        Don't have an account? <a id="switchToSignup" style="color: var(--primary); cursor: pointer;">Sign up</a>
+                    </div>
+                `;
+                document.getElementById('doLoginBtn')?.addEventListener('click', login);
+                document.getElementById('switchToSignup')?.addEventListener('click', () => { mode = 'signup'; renderForm(); });
+            } 
+            else if(mode === 'signup') {
+                content.innerHTML = `
+                    <h2 style="margin-bottom: 1rem;">Create Account</h2>
+                    <div class="form-group"><input type="text" id="signupName" placeholder="Full name" required></div>
+                    <div class="form-group"><input type="email" id="signupEmail" placeholder="Email address" required></div>
+                    <div class="form-group"><input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required></div>
+                    <button id="doSignupBtn" class="btn-primary" style="width:100%;">Sign Up</button>
+                    <div class="info-box" style="margin-top: 0.5rem; text-align:center;">
+                        Already have an account? <a id="switchToLogin" style="color: var(--primary); cursor: pointer;">Sign in</a>
+                    </div>
+                `;
+                document.getElementById('doSignupBtn')?.addEventListener('click', signup);
+                document.getElementById('switchToLogin')?.addEventListener('click', () => { mode = 'login'; renderForm(); });
+            }
+        }
+        renderForm();
+        modal.style.display = 'flex';
+        modal.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = 'none'; });
+    }
+
+    function login() {
+        const email = document.getElementById('loginEmail')?.value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword')?.value;
+        if(!email || !password) { toast("Please fill all fields"); return; }
+        
+        const user = users.find(u => u.email === email && u.password === password);
+        if(user) {
+            currentUser = user;
+            localStorage.setItem('kaziauth_user', JSON.stringify({ id: user.id, email: user.email, name: user.name }));
+            loadSavedFromStorage();
+            renderAuthSection();
+            renderJobs();
+            renderAdmin();
+            renderTweets();
+            toast(`Welcome ${user.name || user.email.split('@')[0]}!`);
+            document.getElementById('authModal').style.display = 'none';
+            navigateTo('home');
+        } else {
+            toast("Invalid email or password");
+        }
+    }
+
+    function signup() {
+        const name = document.getElementById('signupName')?.value.trim();
+        const email = document.getElementById('signupEmail')?.value.trim().toLowerCase();
+        const password = document.getElementById('signupPassword')?.value;
+        
+        if(!name || !email || !password) { toast("Please fill all fields"); return; }
+        if(password.length < 6) { toast("Password must be at least 6 characters"); return; }
+        if(users.find(u => u.email === email)) { toast("Email already registered. Please sign in."); return; }
+        
+        const newUser = { id: Date.now(), email, password, name, role: 'user' };
+        users.push(newUser);
+        saveUsers();
+        toast("Account created! Please sign in.");
+        document.getElementById('authModal').style.display = 'none';
+        showAuthModal('login');
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('kaziauth_user');
+        savedJobs.clear();
+        renderAuthSection();
+        renderJobs();
+        renderAdmin();
+        renderTweets();
+        toast("Logged out");
+        navigateTo('home');
+    }
+
+    // ========== TWEET FUNCTIONS ==========
+    function postTweet() {
+        if(!currentUser) { toast("Please sign in to post"); showAuthModal('login'); return; }
+        const content = document.getElementById('tweetText')?.value.trim();
+        if(!content) { toast("Write something first"); return; }
+        if(content.length > 280) { toast("Tweet too long (max 280 characters)"); return; }
+        
+        const newTweet = { 
+            id: Date.now(), 
+            userId: currentUser.id, 
+            userName: currentUser.name || currentUser.email.split('@')[0], 
+            userEmail: currentUser.email, 
+            content: content, 
+            likes: 0, 
+            timestamp: new Date().toISOString() 
+        };
+        tweets.unshift(newTweet);
+        saveTweets();
+        document.getElementById('tweetText').value = '';
+        document.getElementById('charCount').innerText = '0/280';
+        renderTweets();
+        toast("Posted to community!");
+    }
+
+    function likeTweet(tweetId) {
+        if(!currentUser) { toast("Sign in to like posts"); showAuthModal('login'); return; }
+        const tweet = tweets.find(t => t.id === tweetId);
+        if(tweet) { 
+            tweet.likes = (tweet.likes || 0) + 1; 
+            saveTweets(); 
+            renderTweets(); 
+        }
+    }
+
+    function formatTime(timestamp) {
+        const date = new Date(timestamp);
+        const now = new Date();
+        const diff = Math.floor((now - date) / 1000 / 60);
+        if(diff < 1) return 'just now';
+        if(diff < 60) return `${diff}m ago`;
+        if(diff < 1440) return `${Math.floor(diff / 60)}h ago`;
+        return `${Math.floor(diff / 1440)}d ago`;
+    }
+
+    function renderTweets() {
+        const container = document.getElementById('tweetsContainer');
+        if(!container) return;
+        if(tweets.length === 0) { 
+            container.innerHTML = '<div class="info-box">Be the first to post in the community! Share job tips or ask questions.</div>'; 
+            return; 
+        }
+        container.innerHTML = tweets.map(tweet => `
+            <div class="tweet-card">
+                <div class="tweet-header">
+                    <div class="tweet-avatar">${(tweet.userName?.[0] || 'U').toUpperCase()}</div>
+                    <div>
+                        <div class="tweet-name">${escapeHtml(tweet.userName)}</div>
+                        <div class="tweet-email">${escapeHtml(tweet.userEmail)} <span class="tweet-time">• ${formatTime(tweet.timestamp)}</span></div>
+                    </div>
+                </div>
+                <div class="tweet-content">${escapeHtml(tweet.content)}</div>
+                <div class="tweet-stats">
+                    <span onclick="window.likeTweetFn(${tweet.id})"><i class="${tweet.likes > 0 ? 'fas' : 'far'} fa-heart"></i> ${tweet.likes || 0}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ========== JOB FUNCTIONS ==========
+    function saveJobToggle(jobId) { 
+        if(!currentUser) { toast("Please sign in to save jobs"); showAuthModal('login'); return false; } 
+        if(savedJobs.has(jobId)) savedJobs.delete(jobId); else savedJobs.add(jobId); 
+        persistSaved(); renderJobs(); return true; 
+    }
+
+    function reportScam(jobId) { 
+        if(!currentUser) { toast("Sign in to report"); showAuthModal('login'); return; } 
+        toast("Report submitted. Admin will review."); 
+    }
+
+    function approveJob(jobId) { 
+        if(!isAdmin()) { toast("Admin access only"); return; } 
+        const job = jobs.find(j => j.id === jobId); 
+        if(job) { 
+            job.approved = true; 
+            saveJobs(); 
+            renderJobs(); 
+            renderAdmin(); 
+            toast(`✅ Job "${job.title}" approved!`); 
+        } 
+    }
+
+    function rejectJob(jobId) { 
+        if(!isAdmin()) { toast("Admin access only"); return; } 
+        const job = jobs.find(j => j.id === jobId);
+        if(confirm(`Remove "${job?.title}"?`)) {
+            jobs = jobs.filter(j => j.id !== jobId); 
+            saveJobs(); 
+            renderJobs(); 
+            renderAdmin(); 
+            toast("Job removed."); 
+        }
+    }
+
+    function deleteApprovedJob(jobId) { 
+        if(!isAdmin()) { toast("Admin access only"); return; } 
+        if(confirm("Remove this approved job from the site?")) {
+            jobs = jobs.filter(j => j.id !== jobId); 
+            saveJobs(); 
+            renderJobs(); 
+            renderAdmin(); 
+            toast("Job removed from live listings."); 
+        }
+    }
+
+    function postJob(e) { 
+        e.preventDefault(); 
+        if(!currentUser) { toast("Please sign in to post a job"); showAuthModal('login'); return; } 
+        
+        const title = document.getElementById('jobTitle').value.trim(); 
+        const desc = document.getElementById('jobDesc').value.trim(); 
+        const location = document.getElementById('jobLocation').value.trim(); 
+        const pay = document.getElementById('jobPay').value.trim() || "Negotiable"; 
+        const category = document.getElementById('jobCategory').value; 
+        const contact = document.getElementById('jobContact').value.trim(); 
+        
+        if(!title || !desc || !location || !contact) { toast("Fill all required fields"); return; } 
+        
+        const newJob = { 
+            id: Date.now(), 
+            title, 
+            desc, 
+            location, 
+            pay, 
+            category, 
+            contact, 
+            approved: false,
+            reportedCount: 0, 
+            postedBy: currentUser.email,
+            postedAt: new Date().toISOString()
+        }; 
+        
+        jobs.push(newJob); 
+        saveJobs(); 
+        toast("✓ Job submitted! Admin will review and approve it soon.");
+        
+        document.getElementById('postJobForm').reset(); 
+        navigateTo('home'); 
+        renderJobs(); 
+        renderAdmin(); 
+    }
+
+    function renderJobs() {
+        let filtered = jobs.filter(j => j.approved === true);
+        const cat = document.getElementById('categoryFilter')?.value || 'all';
+        const loc = document.getElementById('locationFilter')?.value || 'all';
+        const search = document.getElementById('searchInput')?.value.toLowerCase() || '';
+        
+        if(cat !== 'all') filtered = filtered.filter(j => j.category === cat);
+        if(loc !== 'all') filtered = filtered.filter(j => j.location.toLowerCase().includes(loc.toLowerCase()));
+        if(search) filtered = filtered.filter(j => j.title.toLowerCase().includes(search) || j.desc.toLowerCase().includes(search));
+        if(showSavedOnly && currentUser) filtered = filtered.filter(j => savedJobs.has(j.id));
+        
+        const container = document.getElementById('jobsListContainer');
+        if(!container) return;
+        
+        if(filtered.length === 0) { 
+            container.innerHTML = '<div style="text-align:center; padding:2rem;">No jobs found. Be the first to post! 📢</div>'; 
+            return; 
+        }
+        
+        container.innerHTML = filtered.map(job => `
+            <div class="job-card" data-jobid="${job.id}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <span class="job-title">${escapeHtml(job.title)}</span>
+                    <span class="approved-badge">${job.category}</span>
+                </div>
+                <div class="job-meta">
+                    <i class="fas fa-map-marker-alt"></i> ${escapeHtml(job.location)} 
+                    <i class="fas fa-money-bill-wave"></i> ${escapeHtml(job.pay)}
+                </div>
+                <div class="job-desc">${escapeHtml(job.desc.substring(0, 100))}${job.desc.length>100?'...':''}</div>
+                <div class="card-actions">
+                    <button class="save-btn" data-save="${job.id}"><i class="${savedJobs.has(job.id) ? 'fas' : 'far'} fa-bookmark"></i> ${savedJobs.has(job.id) ? 'Saved' : 'Save'}</button>
+                    <button class="report-btn" data-report="${job.id}"><i class="fas fa-flag"></i> Report</button>
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.job-card').forEach(card => { 
+            const id = parseInt(card.dataset.jobid); 
+            card.addEventListener('click', (e) => { 
+                if(e.target.closest('.save-btn') || e.target.closest('.report-btn')) return; 
+                showJobDetail(id); 
+            }); 
+        });
+        document.querySelectorAll('[data-save]').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); saveJobToggle(parseInt(btn.dataset.save)); }));
+        document.querySelectorAll('[data-report]').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); reportScam(parseInt(btn.dataset.report)); }));
+    }
+
+    function showJobDetail(jobId) {
+        const job = jobs.find(j => j.id === jobId && j.approved);
+        if(!job) return;
+        
+        const phone = job.contact.replace(/[^0-9+]/g, '');
+        const whatsappUrl = `https://wa.me/${phone}?text=Hi%21%20I%27m%20interested%20in%20${encodeURIComponent(job.title)}%20on%20Kazi%20Kenya.`;
+        const finalUrl = phone.match(/^[0-9+]/) ? whatsappUrl : job.contact;
+        
+        const modal = document.createElement('div'); 
+        modal.className = 'modal-overlay';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h2>${escapeHtml(job.title)}</h2>
+                <p><i class="fas fa-map-marker-alt"></i> <strong>${escapeHtml(job.location)}</strong></p>
+                <p><i class="fas fa-money-bill-wave"></i> ${escapeHtml(job.pay)}</p>
+                <hr>
+                <p>${escapeHtml(job.desc)}</p>
+                <div style="margin:1rem 0;">
+                    <a href="${finalUrl}" target="_blank" class="whatsapp-link"><i class="fab fa-whatsapp"></i> Contact via WhatsApp</a>
+                </div>
+                <div class="warning-box"><i class="fas fa-shield-alt"></i> Never send money for a job. Verify employer.</div>
+                <button class="btn-outline" id="closeDetailBtn" style="width:100%; margin-top:0.8rem;">Close</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        document.getElementById('closeDetailBtn')?.addEventListener('click', () => modal.remove());
+        modal.addEventListener('click', (e) => { if(e.target === modal) modal.remove(); });
+    }
+
+    function renderAdmin() {
+        if(!isAdmin()) { 
+            const pendingDiv = document.getElementById('adminPendingList');
+            const approvedDiv = document.getElementById('adminApprovedList');
+            if(pendingDiv) pendingDiv.innerHTML = '';
+            if(approvedDiv) approvedDiv.innerHTML = '';
+            return; 
+        }
+        
+        const pending = jobs.filter(j => !j.approved);
+        const approved = jobs.filter(j => j.approved);
+        
+        const pendingDiv = document.getElementById('adminPendingList');
+        if(pendingDiv) {
+            if(pending.length === 0) {
+                pendingDiv.innerHTML = '<div class="info-box">🎉 No pending jobs! All good.</div>';
+            } else {
+                pendingDiv.innerHTML = pending.map(job => `
+                    <div class="pending-item">
+                        <div class="pending-info">
+                            <div class="pending-title">${escapeHtml(job.title)}</div>
+                            <div class="pending-meta">
+                                📍 ${escapeHtml(job.location)} | 💰 ${escapeHtml(job.pay)} | 📂 ${job.category}
+                            </div>
+                            <div class="pending-meta">📝 ${escapeHtml(job.desc.substring(0, 80))}${job.desc.length>80?'...':''}</div>
+                            <div class="pending-meta">📞 Contact: ${escapeHtml(job.contact)} | Posted by: ${escapeHtml(job.postedBy)}</div>
+                        </div>
+                        <div class="pending-actions">
+                            <button class="btn-success" onclick="window.approveJobFn(${job.id})"><i class="fas fa-check"></i> Approve</button>
+                            <button class="btn-danger" onclick="window.rejectJobFn(${job.id})"><i class="fas fa-times"></i> Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        const approvedDiv = document.getElementById('adminApprovedList');
+        if(approvedDiv) {
+            if(approved.length === 0) {
+                approvedDiv.innerHTML = '<div class="info-box">No approved jobs yet.</div>';
+            } else {
+                approvedDiv.innerHTML = approved.map(job => `
+                    <div class="pending-item" style="background: white;">
+                        <div class="pending-info">
+                            <div class="pending-title">✅ ${escapeHtml(job.title)}</div>
+                            <div class="pending-meta">📍 ${escapeHtml(job.location)} | 💰 ${escapeHtml(job.pay)}</div>
+                        </div>
+                        <div class="pending-actions">
+                            <button class="btn-danger" onclick="window.deleteApprovedJobFn(${job.id})"><i class="fas fa-trash"></i> Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    // Character counter for tweet
+    function updateCharCount() {
+        const textarea = document.getElementById('tweetText');
+        const count = document.getElementById('charCount');
+        if(textarea && count) {
+            const len = textarea.value.length;
+            count.innerText = `${len}/280`;
+            if(len > 280) count.style.color = '#dc2626';
+            else count.style.color = 'var(--text-gray)';
+        }
+    }
+
+    // Make functions global
+    window.approveJobFn = approveJob;
+    window.rejectJobFn = rejectJob;
+    window.deleteApprovedJobFn = deleteApprovedJob;
+    window.likeTweetFn = likeTweet;
+
+    function toggleSavedFilter() { 
+        if(!currentUser) { toast("Sign in to save jobs"); showAuthModal('login'); return; } 
+        showSavedOnly = !showSavedOnly; 
+        const btn = document.getElementById('savedFilterBtn');
+        if(btn) { 
+            btn.style.background = showSavedOnly ? '#0a66c2' : '#f0f0f0'; 
+            btn.style.color = showSavedOnly ? 'white' : '#333'; 
+        }
+        renderJobs(); 
+    }
+
+    function navigateTo(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        const target = document.getElementById(pageId + 'Page');
+        if(target) target.classList.add('active-page');
+        document.querySelectorAll('.nav-btn').forEach(btn => { 
+            if(btn.dataset.page === pageId) btn.classList.add('active'); 
+            else btn.classList.remove('active'); 
+        });
+        if(pageId === 'findJobs') renderJobs();
+        if(pageId === 'admin') renderAdmin();
+        if(pageId === 'community') renderTweets();
+        if(pageId === 'home') updateStats();
+    }
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        loadData();
+        
+        // Check for stored user session
+        const storedUser = localStorage.getItem('kaziauth_user');
+        if(storedUser) {
+            try {
+                const parsed = JSON.parse(storedUser);
+                currentUser = users.find(u => u.id === parsed.id);
+                if(currentUser) loadSavedFromStorage();
+                else currentUser = null;
+            } catch(e) {}
+        }
+        
+        renderAuthSection();
+        renderJobs();
+        renderAdmin();
+        renderTweets();
+        updateStats();
+        
+        // Event listeners
+        document.getElementById('heroFindBtn')?.addEventListener('click', () => navigateTo('findJobs'));
+        document.getElementById('heroCommunityBtn')?.addEventListener('click', () => navigateTo('community'));
+        document.getElementById('logoHome')?.addEventListener('click', () => navigateTo('home'));
+        document.querySelectorAll('.nav-btn[data-page]').forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.page)));
+        document.getElementById('postJobForm')?.addEventListener('submit', postJob);
+        document.getElementById('postTweetBtn')?.addEventListener('click', postTweet);
+        document.getElementById('tweetText')?.addEventListener('input', updateCharCount);
+        document.getElementById('categoryFilter')?.addEventListener('change', renderJobs);
+        document.getElementById('locationFilter')?.addEventListener('change', renderJobs);
+        document.getElementById('searchInput')?.addEventListener('input', renderJobs);
+        document.getElementById('savedFilterBtn')?.addEventListener('click', toggleSavedFilter);
+        
+        navigateTo('home');
+    });
+</script>
+</body>
+</html>
